@@ -1,21 +1,23 @@
 #!/usr/bin/env node
 
 import meow from 'meow';
-
 import { Utilities } from './utilities.js';
 
 const cli = meow(
   `
-	Usage
-	  $ mx-yml-gen
+  Usage
+    $ mx-yml-gen
+
   Options
-    --name
-    --editor [use none if u don't want to open editor / default is nvim]
-    --cp [copy to config]
-    --mode
-	Examples
-	  $ mx-yml-gen --name=amk --editor=vim --cp=true --mode=amk
-	  $ mx-yml-gen --name=amk --editor=none --cp=true --mode=amk
+    --name     Session name for the Tmuxinator configuration (required)
+    --editor   Editor to open in the first pane (default: nvim, use 'none' to skip)
+    --cp       Copy generated file to ~/.tmuxinator/ folder (default: false)
+    --mode     Template mode: 'default' (3 panes) or 'amk' (single pane) (default: default)
+
+  Examples
+    $ mx-yml-gen --name=myproject
+    $ mx-yml-gen --name=myproject --editor=vim --cp=true
+    $ mx-yml-gen --name=myproject --editor=none --cp=true --mode=amk
 `,
   {
     importMeta: import.meta,
@@ -26,21 +28,24 @@ const cli = meow(
       },
       editor: {
         type: 'string',
-        isRequired: true,
         default: 'nvim',
       },
       copy2config: {
         type: 'boolean',
-        isRequired: false,
         alias: 'cp',
         default: false,
       },
       mode: {
         type: 'string',
-        default: 'default'
+        default: 'default',
       },
     },
   }
 );
 
-Utilities.tmuxinatorYAMLgen(cli.flags);
+try {
+  Utilities.tmuxinatorYAMLgen(cli.flags);
+} catch (error) {
+  console.error(`Error: ${error.message}`);
+  process.exit(1);
+}

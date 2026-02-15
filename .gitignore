@@ -107,4 +107,14 @@ dist
 tmuxinator-yml-gen/
 tmuxinator-yaml-files/
 
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
 
